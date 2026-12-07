@@ -2452,7 +2452,85 @@ function init(){
 var tries=0;function go(){if(document.querySelectorAll('main h2, section h2').length<2&&tries++<4){setTimeout(go,400);return}init()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
-</script><!--/gip-csd--><!--gip-cart--><style id="gcart-css">
+</script><!--/gip-csd--><!--gip-bookbox--><style id="gbx-css">
+html body .gbx{margin:0 0 28px;border-radius:22px;padding:clamp(16px,2.6vw,28px);background:linear-gradient(135deg,#0F172A,#1E1B4B 60%,#312E81);color:#fff;box-shadow:0 18px 44px rgba(15,23,42,.28);font-family:inherit;text-align:left}
+.gbx *{box-sizing:border-box}
+.gbx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.gbx-top h3{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.3px;color:#fff}
+.gbx-top h3 small{display:block;font-size:12px;letter-spacing:.24em;color:#F5C451;font-weight:800;margin-bottom:4px}
+.gbx-cnt{font-size:14px;color:#CBD5E1;font-variant-numeric:tabular-nums}
+.gbx-th{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+html body .gbx-th button{flex:0 0 auto;border:1px solid rgba(255,255,255,.3);background:transparent;color:#E2E8F0;border-radius:999px;padding:6px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+html body .gbx-th button[aria-pressed=true]{background:#F5C451;color:#1E1B4B;border-color:#F5C451}
+.gbx-vp{overflow:hidden;border-radius:14px}
+.gbx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:clamp(8px,1.6vw,18px);transition:opacity .35s}
+.gbx-grid.fade{opacity:0}
+html body .gbx-b{all:unset;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
+.gbx-cv{position:relative;aspect-ratio:10/15;border-radius:6px;overflow:hidden;padding:9% 9% 8%;display:flex;flex-direction:column;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 5px 0 0 rgba(0,0,0,.2);transition:transform .2s}
+html body .gbx-b:hover .gbx-cv,html body .gbx-b:focus-visible .gbx-cv{transform:translateY(-4px)}
+html body .gbx-b:focus-visible{outline:3px solid #F5C451;outline-offset:3px;border-radius:8px}
+.gbx-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gbx-cv .bd{font-size:clamp(7px,.8vw,10px);font-weight:700;letter-spacing:.04em;opacity:.9;padding-bottom:5px;border-bottom:2px solid var(--ac);line-height:1.3}
+.gbx-cv .tt{font-size:clamp(10px,1.45vw,17px);font-weight:900;line-height:1.2;margin-top:14%;word-break:keep-all}
+.gbx-cv .ss{font-size:clamp(7px,.85vw,11px);opacity:.85;margin-top:6%;line-height:1.35;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gbx-cv .au{margin-top:auto;font-size:clamp(7px,.8vw,10px);font-weight:800;letter-spacing:.2em}
+.gbx-cv .mk{position:absolute;right:-20%;bottom:18%;width:60%;aspect-ratio:1;border-radius:50%;border:10px solid var(--ac);opacity:.3}
+.gbx-cv .no{position:absolute;top:5px;right:6px;font-size:10px;font-weight:800;opacity:.85}
+.gbx-cv .st{position:absolute;top:5px;left:6px;font-size:9.5px;font-weight:900;background:#F5C451;color:#1E1B4B;border-radius:999px;padding:1px 6px}
+.gbx-nm{font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gbx-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:16px}
+html body .gbx-bot button{min-width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 14px/1 inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums;padding:0 8px}
+html body .gbx-bot button[aria-current=true]{background:#F5C451;color:#1E1B4B;border-color:#F5C451}
+html body .gbx-bot .ctl{border-color:transparent;background:rgba(255,255,255,.12)}
+.gbx-note{margin:10px 0 0;text-align:center;font-size:12.5px;color:#94A3B8}
+@media (max-width:640px){.gbx-nm{display:none}.gbx-grid{gap:6px}.gbx-cv{padding:8% 8% 7%}.gbx-cv .ss,.gbx-cv .bd{display:none}.gbx-cv .tt{margin-top:4%;font-size:10px}.gbx-cv .mk{border-width:6px}}
+html body .gbx p.gbx-note{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;color:#94A3B8!important;font-size:12.5px!important;line-height:1.6}
+html body .gbx .gbx-th button{font-size:13px!important;line-height:1.3!important;min-height:0!important;padding:6px 12px!important}
+html body .gbx .gbx-bot button{font-size:14px!important;min-height:0!important}
+html body .gbx .gbx-top h3{color:#fff!important}
+@media (max-width:640px){html body .gbx{padding:14px 10px}.gbx-cv .no,.gbx-cv .st{display:none}html body .gbx .gbx-bot button{min-width:30px;height:30px;font-size:13px!important}.gbx-cv .tt{font-size:9.5px;line-height:1.25}}
+@media (prefers-reduced-motion:reduce){.gbx-grid{transition:none}}
+</style>
+<script id="gbx-js">(function(){
+if(window.__gbx)return;window.__gbx=1;
+var IMG={"T01-F01-01":1,"T01-F01-02":1,"T01-F06-01":1,"T01-F08-01":1,"T01-F09-01":1,"T01-F09-02":1,"T01-F10-01":1,"T02-S01-01":1};
+function esc(s){return String(s).replace(/[&<>"]/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[z]})}
+function init(){
+ var sec=document.getElementById('bookstore'),dj=document.getElementById('gip-books-data');if(!sec||!dj||document.querySelector('.gbx'))return;
+ var D;try{D=JSON.parse(dj.textContent)}catch(e){return}
+ var TH=D.themes||[],ALL=D.books||[];
+ var by=TH.map(function(_,i){return ALL.filter(function(b){return b[6]===i}).sort(function(a,b){return a[0]-b[0]})});
+ var th=0;for(var i=0;i<by.length;i++){if(by[i].length){th=i;break}}
+ var page=0,timer=null,paused=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var box=document.createElement('div');box.className='gbx';box.setAttribute('role','region');box.setAttribute('aria-label','BOOK STORE 표지 진열대');
+ box.innerHTML='<div class="gbx-top"><h3><small>BOOK STORE</small><span class="gbx-tn"></span></h3><div class="gbx-cnt" aria-live="polite"></div></div>'+
+  '<div class="gbx-th" role="group" aria-label="테마 고르기">'+TH.map(function(t,i){return by[i].length?'<button type="button" data-t="'+i+'" aria-pressed="'+(i===th)+'">'+(i+1)+'. '+esc(t)+'</button>':''}).join('')+'</div>'+
+  '<div class="gbx-vp"><div class="gbx-grid"></div></div><div class="gbx-bot" role="group" aria-label="10권 묶음 번호"></div><p class="gbx-note">표지를 누르면 아래 진열대에서 책 소개·가격·담기를 볼 수 있습니다. 책이 10권 늘 때마다 넘김 묶음이 하나씩 늘어납니다. <a href="https://intelcore.kr/books/" style="color:#F5C451;font-weight:800">1차 150권 책별 소개 페이지 →</a></p>';
+ var wrap=sec.querySelector('.u-wrap')||sec;wrap.insertBefore(box,wrap.firstChild);
+ var grid=box.querySelector('.gbx-grid'),bot=box.querySelector('.gbx-bot'),cnt=box.querySelector('.gbx-cnt'),tn=box.querySelector('.gbx-tn');
+ function pages(){return Math.max(1,Math.ceil(by[th].length/10))}
+ function cover(b){var no=b[0],code=b[1],bg=b[7]||'#1E293B',ac=b[8]||'#F5C451';
+  var img=IMG[code]?'<img src="https://www.gipax.kr/books-cover-'+code+'.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'';
+  return '<button type="button" class="gbx-b" data-no="'+no+'" aria-label="'+no+'번 '+esc(b[2])+' — 진열대에서 보기"><span class="gbx-cv" style="background:'+bg+';--ac:'+ac+'"><span class="mk"></span><span class="bd">'+esc((b[9]||TH[th]||'').split('—')[0].trim())+'</span><span class="tt">'+esc(b[2])+'</span><span class="ss">'+esc(b[3]||'')+'</span><span class="au">조찬우</span><span class="no">No.'+no+'</span>'+(b[5]===1?'<span class="st">1차</span>':'')+img+'</span><span class="gbx-nm">'+esc(b[2])+'</span></button>'}
+ function draw(anim){var P=pages();if(page>=P)page=0;var list=by[th].slice(page*10,page*10+10);
+  var paint=function(){grid.innerHTML=list.map(cover).join('');grid.classList.remove('fade')};
+  if(anim&&!rm){grid.classList.add('fade');setTimeout(paint,250)}else paint();
+  tn.textContent=(th+1)+'. '+TH[th];
+  cnt.textContent='총 '+by[th].length+'권 · '+P+'번 넘김 · 지금 '+(page+1)+'/'+P+' ('+(page*10+1)+'~'+Math.min(by[th].length,page*10+10)+'번째)';
+  bot.innerHTML='<button type="button" class="ctl" data-a="prev" aria-label="이전 10권">‹</button>'+Array.apply(null,Array(P)).map(function(_,i){return'<button type="button" data-p="'+i+'" aria-label="'+(i+1)+'번째 10권"'+(i===page?' aria-current="true"':'')+'>'+(i+1)+'</button>'}).join('')+'<button type="button" class="ctl" data-a="next" aria-label="다음 10권">›</button><button type="button" class="ctl" data-a="pause" aria-pressed="'+paused+'" aria-label="자동 넘김 '+(paused?'다시 시작':'멈춤')+'">'+(paused?'▶':'❚❚')+'</button>'}
+ function go(p,anim){var P=pages();page=(p+P)%P;draw(anim)}
+ function run(){clearInterval(timer);if(paused||rm||pages()<2)return;timer=setInterval(function(){if(!document.hidden&&!box.matches(':hover')&&!box.contains(document.activeElement))go(page+1,true)},5000)}
+ box.querySelector('.gbx-th').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;th=+b.dataset.t;page=0;[].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw(true);run()});
+ bot.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.p!==undefined)go(+b.dataset.p,true);else if(b.dataset.a==='prev')go(page-1,true);else if(b.dataset.a==='next')go(page+1,true);else if(b.dataset.a==='pause'){paused=!paused;draw(false)}run()});
+ grid.addEventListener('click',function(e){var b=e.target.closest('.gbx-b');if(!b)return;var n=document.getElementById('gs-num'),g=document.getElementById('gs-go');
+  if(n&&g){n.value=b.dataset.no;g.click();var gs=n.closest('.gs')||n;gs.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}else{var st=document.getElementById('store')||sec;st.scrollIntoView({behavior:'smooth'})}});
+ draw(false);run();
+ var q=new URLSearchParams(location.search).get('book')||((location.hash.match(/^#book-(\d+)$/)||[])[1]);
+ if(q){var bn=parseInt(q,10),bk=null;ALL.forEach(function(b){if(b[0]===bn)bk=b});if(bk){th=bk[6];page=Math.floor(by[th].indexOf(bk)/10);[].forEach.call(box.querySelectorAll('.gbx-th button'),function(x){x.setAttribute('aria-pressed',+x.dataset.t===th?'true':'false')});draw(false);paused=true;run();
+  setTimeout(function(){var n=document.getElementById('gs-num'),g=document.getElementById('gs-go');if(n&&g){n.value=bn;g.click();(n.closest('.gs')||n).scrollIntoView({block:'start'})}else box.scrollIntoView({block:'start'})},500)}}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,300)});else setTimeout(init,300);
+})();</script><!--/gip-bookbox--><!--gip-cart--><style id="gcart-css">
 html body .gcart-p{all:unset;display:inline;cursor:pointer;border-bottom:2px dotted currentColor;font:inherit;color:inherit;white-space:nowrap;border-radius:4px;transition:background .15s}
 html body .gcart-p::after{content:" 🛒";font-size:.8em}
 html body .gcart-p:hover,html body .gcart-p:focus-visible{background:rgba(245,158,11,.22);outline:2px solid #F59E0B;outline-offset:1px}
@@ -2529,7 +2607,7 @@ function nameFor(el,txt){
   if(card){var hs=card.querySelectorAll('h2,h3,h4,h5,strong,b,dt,th');for(var i=0;i<hs.length;i++){var t=norm(hs[i].textContent);if(t&&!hasP(t)&&t.length<=40){nm=t;break}}}}
  if(!nm){var e=el;for(var k=0;k<3&&e&&!nm;k++){var pv=e.previousElementSibling;while(pv&&!nm){var t2=norm(pv.textContent);if(t2&&!hasP(t2)&&t2.length<=30)nm=t2;pv=pv.previousElementSibling}e=e.parentElement}}
  if(!nm){var sec=el.closest('section');var h2=sec&&sec.querySelector('h2,h3');nm=h2?norm(h2.textContent).slice(0,40):SITE}
- var lbt=el.closest('label');var v=((lbt?lbt.textContent:txt).match(/(전자책|소장판|종이책|정기구독|연간|월간|1년|6개월|3개월)/)||[])[1];
+ var lbt=el.closest('label');var vt=lbt?lbt.textContent:(el.textContent+' '+((el.parentElement&&el.parentElement.textContent.length<24)?el.parentElement.textContent:''));var v=(vt.match(/(전자책|소장판|종이책|정기구독|연간|월간|1년|6개월|3개월)/)||[])[1];
  if(v&&nm.indexOf(v)<0)nm+=' · '+v;
  var ms=(C.monthly||[]);for(var mi=0;mi<ms.length;mi++){if(el.closest(ms[mi]))unit='월'}
  var nx=el.nextElementSibling;if(nx&&/^\s*\/?\s*(월|매월|month)/.test(norm(nx.textContent)))unit='월';
@@ -2623,80 +2701,5 @@ function build(){
 }
 function init(){cfg();var made=0;try{made=wrap()}catch(e){}var adders=[].some.call(document.querySelectorAll('button'),function(b){return /(장바구니|^(책\s*)?담기$)/.test(norm(b.textContent))});if(!made&&!adders&&!items.length&&!C.always)return;build();document.documentElement.setAttribute('data-gcart',made)}
 if(document.readyState==='complete')setTimeout(init,600);else addEventListener('load',function(){setTimeout(init,600)});
-})();</script><!--/gip-cart--><!--gip-bookbox--><style id="gbx-css">
-html body .gbx{margin:0 0 28px;border-radius:22px;padding:clamp(16px,2.6vw,28px);background:linear-gradient(135deg,#0F172A,#1E1B4B 60%,#312E81);color:#fff;box-shadow:0 18px 44px rgba(15,23,42,.28);font-family:inherit;text-align:left}
-.gbx *{box-sizing:border-box}
-.gbx-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
-.gbx-top h3{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.3px;color:#fff}
-.gbx-top h3 small{display:block;font-size:12px;letter-spacing:.24em;color:#F5C451;font-weight:800;margin-bottom:4px}
-.gbx-cnt{font-size:14px;color:#CBD5E1;font-variant-numeric:tabular-nums}
-.gbx-th{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
-html body .gbx-th button{flex:0 0 auto;border:1px solid rgba(255,255,255,.3);background:transparent;color:#E2E8F0;border-radius:999px;padding:6px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
-html body .gbx-th button[aria-pressed=true]{background:#F5C451;color:#1E1B4B;border-color:#F5C451}
-.gbx-vp{overflow:hidden;border-radius:14px}
-.gbx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,auto);gap:clamp(8px,1.6vw,18px);transition:opacity .35s}
-.gbx-grid.fade{opacity:0}
-html body .gbx-b{all:unset;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
-.gbx-cv{position:relative;aspect-ratio:10/15;border-radius:6px;overflow:hidden;padding:9% 9% 8%;display:flex;flex-direction:column;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.35),inset 5px 0 0 rgba(0,0,0,.2);transition:transform .2s}
-html body .gbx-b:hover .gbx-cv,html body .gbx-b:focus-visible .gbx-cv{transform:translateY(-4px)}
-html body .gbx-b:focus-visible{outline:3px solid #F5C451;outline-offset:3px;border-radius:8px}
-.gbx-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gbx-cv .bd{font-size:clamp(7px,.8vw,10px);font-weight:700;letter-spacing:.04em;opacity:.9;padding-bottom:5px;border-bottom:2px solid var(--ac);line-height:1.3}
-.gbx-cv .tt{font-size:clamp(10px,1.45vw,17px);font-weight:900;line-height:1.2;margin-top:14%;word-break:keep-all}
-.gbx-cv .ss{font-size:clamp(7px,.85vw,11px);opacity:.85;margin-top:6%;line-height:1.35;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.gbx-cv .au{margin-top:auto;font-size:clamp(7px,.8vw,10px);font-weight:800;letter-spacing:.2em}
-.gbx-cv .mk{position:absolute;right:-20%;bottom:18%;width:60%;aspect-ratio:1;border-radius:50%;border:10px solid var(--ac);opacity:.3}
-.gbx-cv .no{position:absolute;top:5px;right:6px;font-size:10px;font-weight:800;opacity:.85}
-.gbx-cv .st{position:absolute;top:5px;left:6px;font-size:9.5px;font-weight:900;background:#F5C451;color:#1E1B4B;border-radius:999px;padding:1px 6px}
-.gbx-nm{font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.3;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gbx-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:16px}
-html body .gbx-bot button{min-width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 14px/1 inherit;font-family:inherit;cursor:pointer;font-variant-numeric:tabular-nums;padding:0 8px}
-html body .gbx-bot button[aria-current=true]{background:#F5C451;color:#1E1B4B;border-color:#F5C451}
-html body .gbx-bot .ctl{border-color:transparent;background:rgba(255,255,255,.12)}
-.gbx-note{margin:10px 0 0;text-align:center;font-size:12.5px;color:#94A3B8}
-@media (max-width:640px){.gbx-nm{display:none}.gbx-grid{gap:6px}.gbx-cv{padding:8% 8% 7%}.gbx-cv .ss,.gbx-cv .bd{display:none}.gbx-cv .tt{margin-top:4%;font-size:10px}.gbx-cv .mk{border-width:6px}}
-html body .gbx p.gbx-note{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;color:#94A3B8!important;font-size:12.5px!important;line-height:1.6}
-html body .gbx .gbx-th button{font-size:13px!important;line-height:1.3!important;min-height:0!important;padding:6px 12px!important}
-html body .gbx .gbx-bot button{font-size:14px!important;min-height:0!important}
-html body .gbx .gbx-top h3{color:#fff!important}
-@media (max-width:640px){html body .gbx{padding:14px 10px}.gbx-cv .no,.gbx-cv .st{display:none}html body .gbx .gbx-bot button{min-width:30px;height:30px;font-size:13px!important}.gbx-cv .tt{font-size:9.5px;line-height:1.25}}
-@media (prefers-reduced-motion:reduce){.gbx-grid{transition:none}}
-</style>
-<script id="gbx-js">(function(){
-if(window.__gbx)return;window.__gbx=1;
-var IMG={"T01-F01-01":1,"T01-F01-02":1,"T01-F06-01":1,"T01-F08-01":1,"T01-F09-01":1,"T01-F09-02":1,"T01-F10-01":1,"T02-S01-01":1};
-function esc(s){return String(s).replace(/[&<>"]/g,function(z){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[z]})}
-function init(){
- var sec=document.getElementById('bookstore'),dj=document.getElementById('gip-books-data');if(!sec||!dj||document.querySelector('.gbx'))return;
- var D;try{D=JSON.parse(dj.textContent)}catch(e){return}
- var TH=D.themes||[],ALL=D.books||[];
- var by=TH.map(function(_,i){return ALL.filter(function(b){return b[6]===i}).sort(function(a,b){return a[0]-b[0]})});
- var th=0;for(var i=0;i<by.length;i++){if(by[i].length){th=i;break}}
- var page=0,timer=null,paused=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var box=document.createElement('div');box.className='gbx';box.setAttribute('role','region');box.setAttribute('aria-label','BOOK STORE 표지 진열대');
- box.innerHTML='<div class="gbx-top"><h3><small>BOOK STORE</small><span class="gbx-tn"></span></h3><div class="gbx-cnt" aria-live="polite"></div></div>'+
-  '<div class="gbx-th" role="group" aria-label="테마 고르기">'+TH.map(function(t,i){return by[i].length?'<button type="button" data-t="'+i+'" aria-pressed="'+(i===th)+'">'+(i+1)+'. '+esc(t)+'</button>':''}).join('')+'</div>'+
-  '<div class="gbx-vp"><div class="gbx-grid"></div></div><div class="gbx-bot" role="group" aria-label="10권 묶음 번호"></div><p class="gbx-note">표지를 누르면 아래 진열대에서 책 소개·가격·담기를 볼 수 있습니다. 책이 10권 늘 때마다 넘김 묶음이 하나씩 늘어납니다.</p>';
- var wrap=sec.querySelector('.u-wrap')||sec;wrap.insertBefore(box,wrap.firstChild);
- var grid=box.querySelector('.gbx-grid'),bot=box.querySelector('.gbx-bot'),cnt=box.querySelector('.gbx-cnt'),tn=box.querySelector('.gbx-tn');
- function pages(){return Math.max(1,Math.ceil(by[th].length/10))}
- function cover(b){var no=b[0],code=b[1],bg=b[7]||'#1E293B',ac=b[8]||'#F5C451';
-  var img=IMG[code]?'<img src="https://www.gipax.kr/books-cover-'+code+'.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'';
-  return '<button type="button" class="gbx-b" data-no="'+no+'" aria-label="'+no+'번 '+esc(b[2])+' — 진열대에서 보기"><span class="gbx-cv" style="background:'+bg+';--ac:'+ac+'"><span class="mk"></span><span class="bd">'+esc((b[9]||TH[th]||'').split('—')[0].trim())+'</span><span class="tt">'+esc(b[2])+'</span><span class="ss">'+esc(b[3]||'')+'</span><span class="au">조찬우</span><span class="no">No.'+no+'</span>'+(b[5]===1?'<span class="st">1차</span>':'')+img+'</span><span class="gbx-nm">'+esc(b[2])+'</span></button>'}
- function draw(anim){var P=pages();if(page>=P)page=0;var list=by[th].slice(page*10,page*10+10);
-  var paint=function(){grid.innerHTML=list.map(cover).join('');grid.classList.remove('fade')};
-  if(anim&&!rm){grid.classList.add('fade');setTimeout(paint,250)}else paint();
-  tn.textContent=(th+1)+'. '+TH[th];
-  cnt.textContent='총 '+by[th].length+'권 · '+P+'번 넘김 · 지금 '+(page+1)+'/'+P+' ('+(page*10+1)+'~'+Math.min(by[th].length,page*10+10)+'번째)';
-  bot.innerHTML='<button type="button" class="ctl" data-a="prev" aria-label="이전 10권">‹</button>'+Array.apply(null,Array(P)).map(function(_,i){return'<button type="button" data-p="'+i+'" aria-label="'+(i+1)+'번째 10권"'+(i===page?' aria-current="true"':'')+'>'+(i+1)+'</button>'}).join('')+'<button type="button" class="ctl" data-a="next" aria-label="다음 10권">›</button><button type="button" class="ctl" data-a="pause" aria-pressed="'+paused+'" aria-label="자동 넘김 '+(paused?'다시 시작':'멈춤')+'">'+(paused?'▶':'❚❚')+'</button>'}
- function go(p,anim){var P=pages();page=(p+P)%P;draw(anim)}
- function run(){clearInterval(timer);if(paused||rm||pages()<2)return;timer=setInterval(function(){if(!document.hidden&&!box.matches(':hover')&&!box.contains(document.activeElement))go(page+1,true)},5000)}
- box.querySelector('.gbx-th').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;th=+b.dataset.t;page=0;[].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw(true);run()});
- bot.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.p!==undefined)go(+b.dataset.p,true);else if(b.dataset.a==='prev')go(page-1,true);else if(b.dataset.a==='next')go(page+1,true);else if(b.dataset.a==='pause'){paused=!paused;draw(false)}run()});
- grid.addEventListener('click',function(e){var b=e.target.closest('.gbx-b');if(!b)return;var n=document.getElementById('gs-num'),g=document.getElementById('gs-go');
-  if(n&&g){n.value=b.dataset.no;g.click();var gs=n.closest('.gs')||n;gs.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}else{var st=document.getElementById('store')||sec;st.scrollIntoView({behavior:'smooth'})}});
- draw(false);run();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,300)});else setTimeout(init,300);
-})();</script><!--/gip-bookbox--></body>
+})();</script><!--/gip-cart--></body>
 </html>
