@@ -1031,9 +1031,105 @@ html body .gmh-btns a{white-space:nowrap;display:inline-flex;align-items:center;
 <div><div class="gmh-tags"><span class="gmh-t1">★ AI 활용 1인 기업 24개 홈페이지 지원 시스템</span><span class="gmh-t2">01/24 · 비전 마스터 허브</span></div>
 <h4>24개 홈페이지에 모두 담았다 — 1인 기업 비전 &amp; 실행의 출발점</h4>
 <p>24개 사이트를 하나로 묶은 1인 기업 지원 시스템. 막막한 1인 창업의 방향 설정부터 실행 로드맵까지 한눈에 설계합니다.</p></div>
-<div class="gmh-btns"><a class="gmh-b1" href="#gip-fambanner">전체 시스템 둘러보기 →</a><a class="gmh-b2" href="#gip-fambanner">24개 허브 시스템</a></div>
+<div class="gmh-btns"><a class="gmh-b1" href="#gip-onestop">1인 기업 5단계 로드맵 →</a><a class="gmh-b2" href="#gip-fambanner">24개 허브 시스템</a></div>
 </div></div>
 <!--/gip-masterhub-->
+<!--gip-onestop-->
+<style>
+#gip-onestop{--n:#0A1E37;--g:#B8902F;--b:#1F3A93;max-width:1180px;margin:28px auto;padding:0 16px;font-family:"Noto Sans KR",system-ui,sans-serif;color:#111}
+#gip-onestop *{box-sizing:border-box}
+#gip-onestop .os-wrap{border:1.5px solid #e5e7eb;border-radius:20px;padding:28px 22px;background:#fff}
+#gip-onestop .os-eye{display:inline-block;font:800 12px/1 sans-serif;letter-spacing:.08em;color:var(--g);border:1px solid var(--g);border-radius:99px;padding:6px 10px}
+html body #gip-onestop h2{font:900 clamp(22px,3vw,30px)/1.3 "Noto Sans KR",sans-serif;margin:12px 0 6px;color:var(--n)}
+html body #gip-onestop h3{font:800 18px/1.4 "Noto Sans KR",sans-serif;margin:26px 0 10px;color:var(--n)}
+#gip-onestop .os-lead{font-size:15px;line-height:1.7;color:#374151;margin:0}
+#gip-onestop .os-pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+#gip-onestop .os-pick button{font:700 14px/1 "Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--n);background:#fff;color:var(--n);cursor:pointer}
+#gip-onestop .os-pick button[aria-pressed="true"]{background:var(--n);color:#fff}
+#gip-onestop .os-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;padding:0;margin:12px 0 0}
+#gip-onestop .os-step{border:1.5px solid #e5e7eb;border-radius:14px;padding:14px 12px;transition:border-color .2s,box-shadow .2s}
+#gip-onestop .os-step.on{border-color:var(--g);box-shadow:0 0 0 3px rgba(184,144,47,.18)}
+#gip-onestop .os-step b{display:block;font-size:12px;color:var(--g);margin-bottom:4px}
+#gip-onestop .os-step strong{display:block;font-size:16px;color:var(--n);margin-bottom:6px}
+#gip-onestop .os-step p{font-size:13px;line-height:1.55;color:#4b5563;margin:0 0 8px}
+#gip-onestop .os-step a,#gip-onestop .os-team a{display:inline-block;font-size:13px;font-weight:700;color:var(--b);text-decoration:none;margin:2px 6px 2px 0}
+#gip-onestop .os-step a:hover,#gip-onestop .os-team a:hover{text-decoration:underline}
+#gip-onestop .os-step label{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:#111;margin-top:8px;cursor:pointer;min-height:32px}
+#gip-onestop .os-step input{width:18px;height:18px;accent-color:var(--n)}
+#gip-onestop .os-bar{height:10px;border-radius:99px;background:#f1f5f9;overflow:hidden;margin-top:14px}
+#gip-onestop .os-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--n),var(--g));transition:width .3s}
+#gip-onestop .os-pct{font-size:13px;color:#374151;margin:6px 0 0}
+#gip-onestop .os-team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0;margin:0}
+#gip-onestop .os-team li{border:1px solid #e5e7eb;border-radius:12px;padding:12px}
+#gip-onestop .os-team strong{display:block;font-size:15px;color:var(--n)}
+#gip-onestop .os-team span{display:block;font-size:13px;color:#4b5563;margin:2px 0 4px}
+#gip-onestop .os-learn{font-size:14px;line-height:1.7;color:#374151;margin:0}
+#gip-onestop .os-learn a{color:var(--b);font-weight:700}
+#gip-onestop .os-note{font-size:12px;color:#6b7280;margin:18px 0 0}
+#gip-onestop button:focus-visible,#gip-onestop a:focus-visible,#gip-onestop input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(max-width:960px){#gip-onestop .os-steps{grid-template-columns:1fr 1fr}#gip-onestop .os-team{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#gip-onestop .os-steps,#gip-onestop .os-team{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#gip-onestop *{transition:none!important}}
+</style>
+<section id="gip-onestop" aria-labelledby="os-h">
+<div class="os-wrap">
+<span class="os-eye">ONE-STOP · 1인 기업 로드맵</span>
+<h2 id="os-h">흩어진 24개 도구, 한 흐름으로 — 1인 기업 5단계 로드맵</h2>
+<p class="os-lead">방향 잡기부터 운영 자동화까지, 단계마다 필요한 홈페이지를 바로 연결합니다. 지금 상황을 고르면 시작할 단계를 표시하고, 체크한 진행 상황은 이 브라우저에 저장됩니다.</p>
+
+<div class="os-pick" role="group" aria-label="지금 내 상황">
+<button type="button" data-go="1" aria-pressed="false">아이디어만 있다</button>
+<button type="button" data-go="2" aria-pressed="false">만들 것을 정했다</button>
+<button type="button" data-go="3" aria-pressed="false">만들었는데 안 팔린다</button>
+<button type="button" data-go="5" aria-pressed="false">일이 많아 손이 모자란다</button>
+</div>
+
+<ol class="os-steps">
+<li class="os-step" data-s="1"><b>STEP 1</b><strong>방향 잡기</strong><p>자격 진단과 받을 수 있는 자금·지원금부터 확인합니다.</p>
+<a href="https://intelcore.kr/solo/">나홀로사장</a><a href="https://policyfund.co.kr">정책자금</a><a href="https://bojo24.co.kr">보조24</a>
+<label><input type="checkbox" data-k="1">끝냈어요</label></li>
+<li class="os-step" data-s="2"><b>STEP 2</b><strong>만들기</strong><p>코딩 없이 앱·서비스·브랜드 가게를 만듭니다.</p>
+<a href="https://www.gipax.kr/vibe">말로뚝딱</a><a href="https://www.gipax.kr/saas">알짜 앱 가게</a><a href="https://www.gipax.kr/d2c">내 상표 가게</a><a href="https://baroapp.kr">바로앱</a>
+<label><input type="checkbox" data-k="2">끝냈어요</label></li>
+<li class="os-step" data-s="3"><b>STEP 3</b><strong>알리기</strong><p>콘텐츠·사진·디자인과 매체 노출로 손님을 모읍니다.</p>
+<a href="https://www.gipax.kr/content">콘텐츠방앗간</a><a href="https://www.gipax.kr/lens">찰칵사진관</a><a href="https://www.gipax.kr/crew">단골제작소</a><a href="https://newsengineai.com">뉴스 엔진</a>
+<label><input type="checkbox" data-k="3">끝냈어요</label></li>
+<li class="os-step" data-s="4"><b>STEP 4</b><strong>팔기·키우기</strong><p>사전 예약으로 수요를 확인하고 지식 상품과 전문 분야로 넓힙니다.</p>
+<a href="https://www.gipax.kr/reserve">사전예약센터</a><a href="https://www.gipax.kr/creator">경력 책방</a><a href="https://www.gipax.kr/niche">한우물기술소</a>
+<label><input type="checkbox" data-k="4">끝냈어요</label></li>
+<li class="os-step" data-s="5"><b>STEP 5</b><strong>운영 자동화</strong><p>반복 업무와 응대를 AI에 맡기고 사람은 승인만 합니다.</p>
+<a href="https://bizauto.co.kr">일손덜기</a><a href="https://matgimai.com">맡김AI</a><a href="https://www.gipax.kr/agentbuild">밤낮 상담원</a><a href="https://www.gipax.kr/agentops">척척일꾼</a><a href="https://www.gipax.kr">일터새단장</a>
+<label><input type="checkbox" data-k="5">끝냈어요</label></li>
+</ol>
+<div class="os-bar" aria-hidden="true"><i></i></div>
+<p class="os-pct" id="os-pct" aria-live="polite">진행 0 / 5단계</p>
+
+<h3>나의 AI 팀 — 역할별 담당 홈페이지</h3>
+<ul class="os-team">
+<li><strong>비서</strong><span>일정·메일·자료 정리</span><a href="https://matgimai.com">맡김AI →</a></li>
+<li><strong>상담원</strong><span>24시간 고객 응대</span><a href="https://www.gipax.kr/agentbuild">밤낮 상담원 →</a></li>
+<li><strong>마케터</strong><span>글·영상 콘텐츠 제작</span><a href="https://www.gipax.kr/content">콘텐츠방앗간 →</a></li>
+<li><strong>디자이너</strong><span>월 정액 디자인·영상·카피</span><a href="https://www.gipax.kr/crew">단골제작소 →</a></li>
+<li><strong>개발자</strong><span>말로 만드는 앱·게임</span><a href="https://www.gipax.kr/vibe">말로뚝딱 →</a></li>
+<li><strong>자금 담당</strong><span>정책자금·지원금 찾기</span><a href="https://policyfund.co.kr">정책자금 →</a></li>
+</ul>
+
+<h3>사장님 공부방</h3>
+<p class="os-learn">경제 흐름은 <a href="https://intelcore.kr">인텔코어</a>와 <a href="https://intelcore.kr/qlens">큐렌즈</a>에서, 가족 금융 교육은 <a href="https://kidsmoneyai.com">용돈학교</a>와 무료 <a href="https://www.fingame.kr">핀게임</a>에서. 매일 소식은 데일리머니 「조찬우의 직설」에서 받아 보세요 — <a href="https://thedailymoney.com">thedailymoney.com</a></p>
+<p class="os-note">각 홈페이지의 이용 조건과 요금은 해당 페이지에서 확인하세요. 투자 관련 콘텐츠는 교육·정보 제공이며 투자 권유가 아닙니다.</p>
+</div>
+</section>
+<script>
+(function(){var r=document.getElementById('gip-onestop');if(!r)return;var K='gip-onestop-v1',st={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+var boxes=r.querySelectorAll('input[data-k]'),bar=r.querySelector('.os-bar i'),pct=r.querySelector('#os-pct');
+function draw(){var n=0;boxes.forEach(function(b){b.checked=!!st[b.dataset.k];if(b.checked)n++});bar.style.width=(n*20)+'%';pct.textContent='진행 '+n+' / 5단계'}
+boxes.forEach(function(b){b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}draw()})});
+r.querySelectorAll('.os-pick button').forEach(function(btn){btn.addEventListener('click',function(){r.querySelectorAll('.os-pick button').forEach(function(x){x.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');var s=btn.dataset.go;r.querySelectorAll('.os-step').forEach(function(li){li.classList.toggle('on',li.dataset.s===s)});var t=r.querySelector('.os-step[data-s="'+s+'"]');if(t)t.scrollIntoView({behavior:'smooth',block:'nearest'})})});
+draw()})();
+</script>
+<!--/gip-onestop-->
+
 
 
 
