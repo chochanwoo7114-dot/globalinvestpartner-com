@@ -983,6 +983,8 @@ html body .to-top.on{opacity:1;pointer-events:auto}
 </style><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="keywords" content="GIP 지주, 글로벌인베스트파트너, 1인 기업 지원, 1인 창업 로드맵, AI 활용 창업, 중소기업 AI 전환, 정책자금, 경제 교육, 국회일보사, 데일리머니">
 <meta name="twitter:description" content="GIP 지주는 AI 활용 1인 기업 지원 시스템의 관문입니다. 정책자금·업무 자동화·AI 비서·경제 교육·매체 IR까지 24개 전문 홈페이지를 5단계 로드맵으로 연결합니다.">
+<link rel="manifest" href="/manifest.webmanifest">
+<style id="gip-contrast-fix">html body #gs-price > label:nth-child(1) > span{color:#7e652f!important}html body label:nth-child(1) > span > strong{color:#7e652f!important}</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -2954,5 +2956,58 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 addEventListener('load',function(){go();setTimeout(go,1500)});
 })();</script>
 <!--/gip-gap2cm-->
+<!--gip-contrast-->
+<script id="gip-contrast-js">(function(){
+if(window.__gipC)return;window.__gipC=1;
+function P(c){if(!c||c==='transparent')return [0,0,0,0];var m=c.match(/rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[,/ ]+([\d.]+%?))?/);if(m){var a=m[4]===undefined?1:(m[4].slice(-1)==='%'?parseFloat(m[4])/100:+m[4]);return [+m[1],+m[2],+m[3],a]}
+ m=c.match(/color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.]+%?))?\)/);if(m){var a2=m[4]===undefined?1:(m[4].slice(-1)==='%'?parseFloat(m[4])/100:+m[4]);return [Math.max(0,Math.min(255,+m[1]*255)),Math.max(0,Math.min(255,+m[2]*255)),Math.max(0,Math.min(255,+m[3]*255)),a2]}
+ throw new Error('color?')}
+function H(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x}).join('');if(h.length===8)return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),parseInt(h.slice(6,8),16)/255];return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),1]}
+function L(c){var a=c.slice(0,3).map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function R(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mix(t,b,a){return [t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]}
+function stops(img){if(/oklch|oklab|lab\(|lch\(|hsl/.test(img))throw new Error('g?');var out=[];(img.match(/color\(srgb[^)]*\)|rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b/g)||[]).forEach(function(x){var c=x[0]==='#'?H(x):P(x);if(c)out.push(c)});return out}
+// 1) own/ancestor chain first; 2) only if chain is transparent to the root, look at what is visually underneath
+function pseudo(n){for(var k=0;k<2;k++){var ps=getComputedStyle(n,k?'::after':'::before');if(ps.content&&ps.content!=='none'&&((ps.backgroundImage&&ps.backgroundImage!=='none')||((P(ps.backgroundColor)||[0,0,0,0])[3]>0))&&(ps.position==='absolute'||ps.position==='fixed'))return true}return false}
+function chain(e){var layers=[];for(var n=e;n&&n.nodeType===1;n=n.parentElement){var s=getComputedStyle(n);if(pseudo(n))return null;
+  if(s.backgroundImage&&s.backgroundImage!=='none'){if(/url\(/.test(s.backgroundImage)&&!/gradient/.test(s.backgroundImage))return null;var sp=stops(s.backgroundImage);if(!sp.length)return null;var under=chain(n.parentElement)||[[255,255,255,1]];var bc=P(s.backgroundColor)||[0,0,0,0];var res=[];sp.forEach(function(c){under.forEach(function(u){var b=bc[3]>0?mix(bc,u,bc[3]):u;res.push(mix(c,b,c[3]))})});return finish(layers,res)}
+  var c=P(s.backgroundColor);if(c&&c[3]>0){layers.push(c);if(c[3]>=.99)return finish(layers.slice(0,-1),[c])}
+  if(n!==e&&(s.position==='absolute'||s.position==='fixed'))return 'stack'}
+ return 'stack'}
+function finish(layers,bases){return bases.map(function(b){var base=b;for(var j=layers.length-1;j>=0;j--)base=mix(layers[j],base,layers[j][3]);return base})}
+function bgs(e){var c=chain(e);if(c!=='stack')return c;var r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return null;var x=Math.min(Math.max(r.left+Math.min(r.width/2,12),1),innerWidth-2),y=Math.min(Math.max(r.top+r.height/2,1),innerHeight-2);
+ var st=document.elementsFromPoint(x,y);var at=st.indexOf(e);if(at<0){for(var q=0;q<st.length;q++)if(e.contains(st[q])){at=q;break}}if(at<0)return null;
+ for(var i=at;i<st.length;i++){var n=st[i];if(n!==e&&e.contains(n))continue;var s=getComputedStyle(n);if(n!==e&&!n.contains(e)&&(s.position==='fixed'||s.position==='sticky'))continue;
+  if(s.backgroundImage&&s.backgroundImage!=='none'){if(/url\(/.test(s.backgroundImage)&&!/gradient/.test(s.backgroundImage))return null;var sp=stops(s.backgroundImage);if(!sp.length)return null;var under=bgsBelow(st,i+1);if(!under)return null;var bc=P(s.backgroundColor)||[0,0,0,0];var res=[];sp.forEach(function(c){under.forEach(function(u){var b=bc[3]>0?mix(bc,u,bc[3]):u;res.push(mix(c,b,c[3]))})});return res}
+  var c2=P(s.backgroundColor);if(c2&&c2[3]>0){var below=bgsBelow(st,i+1)||[[255,255,255,1]];return [mix(c2,below[0],c2[3])]}}
+ return [[255,255,255,1]]}
+function bgsBelow(st,from){var layers=[];for(var i=from;i<st.length;i++){var s=getComputedStyle(st[i]);if(s.backgroundImage&&s.backgroundImage!=='none')return null;var c=P(s.backgroundColor);if(c&&c[3]>0){layers.push(c);if(c[3]>=.99)break}}
+ var base=[255,255,255,1];for(var j=layers.length-1;j>=0;j--)base=mix(layers[j],base,layers[j][3]);return [base]}
+function opa(e){var o=1;for(var n=e;n&&n.nodeType===1;n=n.parentElement){o*=parseFloat(getComputedStyle(n).opacity)||1}return o}
+function minR(fg,B,op){var m=99;B.forEach(function(b){var v=R(mix(fg,b,op),b);if(v<m)m=v});return m}
+function fix(e){try{fix0(e)}catch(err){}}
+var FX=null;function fxSel(){if(FX)return FX;FX=[];try{var st=document.getElementById('gip-contrast-fix');if(st&&st.sheet)[].forEach.call(st.sheet.cssRules,function(r){if(r.selectorText)FX.push(r.selectorText)})}catch(err){}return FX}
+function fix0(e){if(e.hasAttribute('data-gc'))return;var fs=fxSel();for(var q=0;q<fs.length;q++){try{if(e.matches(fs[q]))return}catch(err){}}var s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||parseFloat(s.opacity)===0)return;var r=e.getBoundingClientRect();if(r.width<1||r.height<1)return;
+ var fg=P(s.color);if(!fg)return;var B=bgs(e);if(!B||!B.length)return;
+ var size=parseFloat(s.fontSize),bold=parseInt(s.fontWeight,10)>=700,need=(size>=24||(bold&&size>=18.66))?3.3:4.8;
+ var op=opa(e)*fg[3];if(minR(fg,B,op)>=need)return;
+ if(parseFloat(s.opacity)<1){e.style.setProperty('opacity','1','important');op=opa(e)*fg[3];if(minR(fg,B,op)>=need)return}
+ var D=[17,24,39,1],W=[255,255,255,1],tgt=minR(D,B,op)>=minR(W,B,op)?D:W,best=fg;
+ for(var k=1;k<=20;k++){var t=k/20;best=[fg[0]+(tgt[0]-fg[0])*t,fg[1]+(tgt[1]-fg[1])*t,fg[2]+(tgt[2]-fg[2])*t,1];if(minR(best,B,op)>=need)break}
+ if(minR(best,B,op)<need){var own=P(s.backgroundColor);if(own&&own[3]>=.99){var keep=tgt===D?W:D,nb=own;for(var j=1;j<=20;j++){var u=j/20;nb=[own[0]+((keep===W?0:255)-own[0])*u,own[1]+((keep===W?0:255)-own[1])*u,own[2]+((keep===W?0:255)-own[2])*u,1];if(R(mix(keep,nb,op),nb)>=need)break}
+  e.style.setProperty('background-color','rgb('+nb.slice(0,3).map(Math.round).join(',')+')','important');e.style.setProperty('color','rgb('+keep.slice(0,3).join(',')+')','important');e.setAttribute('data-gc','2');return}}
+ e.style.setProperty('color','rgb('+best.slice(0,3).map(Math.round).join(',')+')','important');e.setAttribute('data-gc','1')}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);try{fix(x.target)}catch(err){}}})},{threshold:0.6}):null;
+var seen=new WeakSet();
+function scan(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue.trim()?1:3}}),n;
+ while(n=w.nextNode()){var p=n.parentElement;if(p&&!seen.has(p)){seen.add(p);if(io)io.observe(p);else fix(p)}}}catch(err){}}
+window.__gipContrastFix=function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue.trim()?1:3}}),n,ps=new Set();while(n=w.nextNode())if(n.parentElement)ps.add(n.parentElement);ps.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)try{fix(p)}catch(err){}})};
+function refix(root){var list=[root].concat([].slice.call(root.querySelectorAll?root.querySelectorAll('*'):[],0,60));list.forEach(function(x){if(x.getAttribute&&x.getAttribute('data-gc')){x.style.removeProperty('color');x.style.removeProperty('background-color');x.removeAttribute('data-gc')}});list.forEach(function(x){if(x.nodeType===1){var r=x.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)fix(x)}})}
+var pend=new Set(),tm=0;function queue(n){if(n&&n.nodeType===1){pend.add(n);clearTimeout(tm);tm=setTimeout(function(){var a=[].slice.call(pend);pend.clear();a.forEach(function(x){if(document.contains(x))refix(x)});scan()},250)}}
+try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){if(m.target.closest&&m.target.closest('#gip-contrast-js'))return;queue(m.target)}else m.addedNodes.forEach(function(n){queue(n.nodeType===1?n:n.parentElement)})})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-current','aria-selected','hidden','open']})}catch(err){}
+if(document.readyState==='complete')scan();else addEventListener('load',scan);
+setTimeout(scan,1500);setTimeout(scan,4000);
+})();</script>
+<!--/gip-contrast-->
 </body>
 </html>
