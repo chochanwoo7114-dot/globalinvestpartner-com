@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://globalinvestpartner.com/sitemap.xml
+
+#DaumWebMasterTool:50635b3095c412c4af056dfdca2d5807436c830ee3930441b3a6e952f3d3c159:uEwY9d4V/BGPkzpGIDivrQ==
