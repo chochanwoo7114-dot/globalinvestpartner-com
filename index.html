@@ -2636,7 +2636,7 @@ function go(){
   if(c.getBoundingClientRect().width<560)return;
   var f=document.createElement(tag==='LI'?'li':'div');f.className=(kids[0].className||'')+' ev-fill';
   var sec=c.closest('section'),h=sec&&sec.querySelector('h2');var topic=h?h.textContent.replace(/\s+/g,' ').trim():'';
-  f.innerHTML='<a href="'+href+'" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;height:100%"><small>Next step</small><strong>더 알아보기</strong><span>'+(topic?'「'+topic.slice(0,28)+'」 — ':'')+'내 상황에 어떻게 적용되는지 상담으로 바로 확인하세요.</span><em>상담 신청 →</em></a>';
+  f.innerHTML='<a href="'+href+'" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;height:100%"><small>Next step</small><span>'+(topic?'「'+topic.slice(0,28)+'」 — ':'')+'내 상황에 어떻게 적용되는지 상담으로 바로 확인하세요.</span><em>상담 신청 →</em></a>';
   f.removeAttribute('id');c.appendChild(f);
   var m=n+1,w=c.getBoundingClientRect().width,cols=(m%4===0)?4:((m<=8&&w/m>=170)?m:2);
   c.style.setProperty('--ev-cols',cols);var g=parseFloat(cs.columnGap||cs.gap)||14;c.style.setProperty('--ev-gap',g+'px');c.classList.add('ev-grid');done++;
