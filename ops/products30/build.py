@@ -12,7 +12,7 @@ PAY = json.loads(subprocess.check_output(['node', '-e', "global.window={};requir
 MAP = {'GIP 지주': 0, '인텔코어': 1, '큐렌즈': 2, 'ALL-ACCESS': 3, '뉴스엔진': 4, '마이이북스토어': 5, '바로앱': 6, '핀게임': 7, '키즈머니': 8, '보조24': 9,
        '정책자금': 10, '나홀로사장': 11, '비즈오토': 12, 'GIP-AITX': 13, '에이전트빌드': 14, '콘텐츠팩토리': 15, '크리에이터스쿨': 16, 'K-메디투어': 17,
        '삶의 신호': 18, '뷰티수출관': 19, '다국어 영상': 20, '맡김AI': 21, 'GIP 보안관': 22, 'AI 웹스튜디오': 23}
-PAYMAP = {'law': 25, 'tax': 26, 'insa': 27, 'baddon': 28, 'jodal': 29, 'safety': 31, 'mtg': 21}
+PAYMAP = {'law': 25, 'tax': 26, 'insa': 27, 'baddon': 28, 'jodal': 29, 'safety': 31, 'guard': 22, 'mtg': 21}
 def clean(t):
     t = t.replace('(신상품)', '').replace('24곳', '32곳')
     def par(m):
@@ -32,7 +32,7 @@ for g in PAY:
     if k is None: continue
     if g['id'] == 'mtg': groups[k] = [x for x in groups[k] if '충전권' not in x[0]]
     for it in g['items']:
-        groups[k].append((it['name'], '결제 ' + won(it['price']) + ('(부가세 포함)' if g['id'] in ('tax', 'insa', 'baddon', 'jodal', 'safety') else ''), 'https://www.gipax.kr/pay/#' + it['id']))
+        groups[k].append((it['name'], '결제 ' + won(it['price']) + ('(부가세 포함)' if g['id'] in ('tax', 'insa', 'baddon', 'jodal', 'safety', 'guard') else ''), 'https://www.gipax.kr/pay/#' + it['id']))
 total = sum(len(v) for v in groups.values())
 e = html.escape
 cards = []
