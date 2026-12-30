@@ -3564,5 +3564,17 @@ wrap.addEventListener('focusin',function(){wrap._h=1});wrap.addEventListener('fo
 var x0=null;wrap.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});wrap.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null});
 setInterval(function(){if(!play||wrap._h||document.hidden){bar.style.width=play?bar.style.width:'0';return}var k=(Date.now()-t0)/D;if(k>=1)go(i+1);else bar.style.width=(k*100)+'%';},120);
 var tries=0;(function marks(){var F=window.GIP_FAM,m=document.getElementById('gr-marks');if(F&&m){m.innerHTML=F.map(function(f){return '<a href="'+f[0]+'" title="'+f[3]+'"><img src="'+f[5]+'" alt="'+f[3]+'" loading="lazy"></a>'}).join('');return}if(++tries<40)setTimeout(marks,250)})();
-})();</script></body>
+})();</script><script id="gip-dock">(function(){if(window.__gdock)return;window.__gdock=1;var D=document,q=function(s){return D.querySelector(s)},t=0;
+function box(e){if(!e)return null;var s=getComputedStyle(e),r=e.getBoundingClientRect();return s.position==='fixed'&&s.display!=='none'&&s.visibility!=='hidden'&&r.width>4&&r.height>4?r:null}
+function put(e,k,v){v=Math.round(v)+'px';if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v,'important')}
+function hit(a,b){return a&&b&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom}
+function run(){t=0;var H=innerHeight,W=D.documentElement.clientWidth,n=q('#gsn'),c=q('.gcart-fab'),f=q('.csd-fab'),m=q('#gip-qm'),R=q('#cx-rail,.cx-rail'),g=box(n),b=box(c),l=box(m),p=box(f);
+if(g&&b){put(c,'top',g.top-b.height-10);put(c,'bottom',H-(g.top-10));b=box(c)}
+if(p&&l){if(l.height>H/2){put(f,'right',W-l.left+12)}else{put(f,'bottom',H-l.top+10)}}
+if(R){R.style.removeProperty('display');if(W<1700)R.style.setProperty('display','none','important');else{var a=box(R);if(a&&b&&hit(a,b))R.style.setProperty('display','none','important')}}}
+var w=0;function go(){if(!t)t=requestAnimationFrame(run);clearTimeout(w);w=setTimeout(run,320)}
+['scroll','resize','load'].forEach(function(e){addEventListener(e,go,{passive:true})});
+[600,1600,3500,7000].forEach(function(x){setTimeout(go,x)});go();
+new MutationObserver(go).observe(D.body,{childList:true});var o=new MutationObserver(go);setTimeout(function(){var n=q('#gsn');if(n)o.observe(n,{attributes:true,subtree:true,attributeFilter:['hidden','class']})},900)})();</script>
+</body>
 </html>
